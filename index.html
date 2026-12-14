@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -69,7 +69,7 @@ main{max-width:860px;margin:-48px auto 0;padding:0 16px 60px;position:relative}
 .ppl{display:flex;flex-wrap:wrap;gap:10px}
 .pp{display:inline-flex;align-items:center;gap:10px;background:var(--chip);padding:6px 18px 6px 6px;border-radius:99px;font-weight:600}
 .pp i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
-.sup{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:50;border:0;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:800;font-size:.95rem;font-family:inherit;color:#043b1d;background:linear-gradient(135deg,#7dffa8,#2ee66b 55%,#c6f54a);box-shadow:0 8px 22px rgba(46,230,107,.5)}
+.sup{border:0;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:800;font-size:.95rem;font-family:inherit;color:#043b1d;background:linear-gradient(135deg,#7dffa8,#2ee66b 55%,#c6f54a);box-shadow:0 8px 22px rgba(46,230,107,.5)}
 .ov{position:fixed;inset:0;z-index:100;background:rgba(10,10,40,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
 .ov.on{display:flex}
 .mdl{background:var(--card);color:var(--text);border-radius:24px;max-width:420px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35);position:relative}
@@ -85,6 +85,22 @@ main{max-width:860px;margin:-48px auto 0;padding:0 16px 60px;position:relative}
 .big .n{width:60px;height:60px;font-size:1.8rem;flex:none}
 .big .qt{font-size:1.3rem}
 .big .ar{align-self:center;font-size:2rem}
+.tb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:50;display:flex;gap:8px;align-items:center}
+.chip2{border:0;cursor:pointer;font:inherit;font-weight:800;padding:10px 14px;border-radius:99px;background:var(--card);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.srch input{width:100%;max-width:460px;padding:13px 20px;border-radius:99px;border:0;font:inherit;font-size:1rem;margin-top:18px;background:#fff;color:#161a3a;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:90vw;background:#161a3a;color:#fff;padding:12px 20px;border-radius:99px;z-index:200;font-weight:700;text-align:center}
+.toast.on{display:block}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;margin-top:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:1.05rem;cursor:pointer}
+.opt.ok{border-color:#16a34a;background:rgba(22,163,74,.18)}
+.opt.no{border-color:#dc2626;background:rgba(220,38,38,.18)}
+.qb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.qb b{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.qq{font-size:1.2rem;font-weight:700;margin:16px 0 4px}
+.nm{z-index:300}
+.nm .mdl input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:1.1rem;margin:10px 0}
+.chip:disabled{opacity:.5;cursor:not-allowed}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem}
+@media(max-width:380px){.chip2{padding:9px 10px;font-size:.85rem}.sup{padding:9px 12px;font-size:.85rem}.tb{gap:6px}}
 .ad{display:none;position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);width:min(88vw,380px);z-index:90;color:#fff;border-radius:22px;padding:18px 20px 22px;background:linear-gradient(135deg,#1b1450,#4b1f9a 60%,#a21caf);box-shadow:0 18px 50px rgba(30,10,80,.55);overflow:hidden}
 .ad.on{display:block;animation:adin .5s ease}
 @keyframes adin{from{opacity:0;transform:translateX(120%)}to{opacity:1;transform:translateX(0)}}
@@ -106,7 +122,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:30px}
 <div class="adl">Ad</div><div class="adh">Kalp x Studio</div><div class="ads">Hats off to our passionate founder, Gyanendra</div>
 <p>Your best choice for creative, professional editing. Stunning edits that turn raw footage into great stories, at pocket-friendly prices.</p>
 <div class="adc"><span>Creative</span><span>Professional</span><span>Affordable</span></div><i class="adb"><b id="adbar"></b></i></div>
-<button class="sup" id="sup">📞 Support</button>
+<div class="tb"><button class="chip2" id="stk" title="Study streak">🔥 Streak <b id="stn">0</b></button><button class="chip2" id="thm" title="Light or dark mode">🌙</button><button class="sup" id="sup">📞 Support</button></div><div class="ov nm" id="nm"><div class="mdl" role="dialog" aria-modal="true" aria-label="Enter your name"><h3>Welcome! 👋</h3><p class="sb">What is your name? It will appear on the leaderboard, and the site admin can see it. Please use your first name or a nickname.</p><input id="nmi" maxlength="20" placeholder="Your name" autocomplete="off"><button class="chip on" id="nmb" style="padding:12px 26px">Continue</button></div></div>
+<div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="mdl" role="dialog" aria-label="Support"><button class="x" id="x" aria-label="Close">✕</button><h3>Need help?</h3><p class="sb">Tap a button to contact us.</p>
 <div class="ct"><small>Staff complaint</small><b>9303159385</b><a class="cl" href="tel:+919303159385">Call now</a><a class="wa" href="https://wa.me/919303159385" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="ct"><small>Virtual feedback</small><b>+60 25 843 8784</b><a class="cl" href="tel:+60258438784">Call now</a><a class="wa" href="https://wa.me/60258438784" target="_blank" rel="noopener">WhatsApp</a></div></div></div>
@@ -116,6 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:30px}
   <p id="hp">The most important board questions with full, easy-to-write answers, in MP Board exam pattern.</p>
   <div class="founder gold"><span class="av">AP</span><span><small>👑 Founder</small><b>Atharv Pandey</b></span></div>
   <div class="founder teal"><span class="av">🏫</span><span><small>Institute</small><b>VM Classes</b></span></div>
+  <div class="srch"><input id="sq" type="search" placeholder="Search any question, e.g. pollination" aria-label="Search questions"></div>
   <div class="stats" id="stats"></div>
   <div class="bar"><i id="fill"></i></div><div class="bt" id="bt"></div>
 </div></header>
@@ -131,7 +149,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:30px}
 <div class="grp"><div class="rl ui">UI Developer</div><div class="ppl"><span class="pp"><i>VM</i>Vedant Mishra</span></div></div>
 
 </section>
-<footer>Founded by Atharv Pandey · VM Classes · Answer in your own words in the exam · check with your textbook</footer>
+<footer>Founded by Atharv Pandey · VM Classes · Answer in your own words in the exam · check with your textbook<br><a href="#" id="adm" style="color:inherit;opacity:.6">Admin</a></footer>
 
 <script>
 const GEO=[
@@ -242,7 +260,9 @@ const H4=[
 {m:3,q:'Why did industrial production in India increase during the First World War?',a:['1. British mills were busy making goods for the war, so imports from Manchester to India fell and Indian mills got a large home market.','2. The war created a huge demand for goods such as jute bags, cloth for uniforms, tents and leather boots, and Indian mills were asked to supply them.','3. Factories ran in several shifts, new factories were set up and the number of workers rose.','After the war, Manchester could not regain its old position in the Indian market.']},
 {m:3,q:'How did manufacturers attract buyers to their products?',a:['1. Advertisements and labels: imported cloth carried labels showing the place of manufacture and a trademark, such as Made in Manchester.','2. Pictures of Indian gods and goddesses on labels and calendars made the goods look familiar and gave them respect.','3. When Indian manufacturers advertised, they added a nationalist message, urging people who cared for the nation to buy Indian products.']}
 ];
-const SUB={sci:{name:'Science',ico:'🔬',ch:{rep:{i:'🌸',t:'How do Organisms Reproduce?',d:REP},her:{i:'🧬',t:'Heredity',d:HER}}},sst:{name:'Social Science',ico:'🌍',sub:'Geography and History',kids:['geo','his'],ch:{}},
+const SUB={sci:{name:'Science',ico:'🔬',ch:{rep:{i:'🌸',t:'How do Organisms Reproduce?',d:REP},her:{i:'🧬',t:'Heredity',d:HER}}},lb:{name:'Leaderboard',ico:'🏆',sub:'See the top students',ch:{}},
+quiz:{name:'Practice Quiz',ico:'🎯',sub:'Pick one chapter or combine many',ch:{}},
+sst:{name:'Social Science',ico:'🌍',sub:'Geography and History',kids:['geo','his'],ch:{}},
 geo:{name:'Geography',up:'sst',ico:'🌍',ch:{g6:{i:'🏭',t:'Chapter 6: Manufacturing Industries',d:GEO},g7:{i:'🚆',t:'Chapter 7: Lifelines of National Economy',d:GEO7}}},his:{name:'History',up:'sst',ico:'📜',ch:{h3:{i:'🌐',t:'Chapter 3: The Making of a Global World',d:H3},h4:{i:'⚙️',t:'Chapter 4: The Age of Industrialisation',d:H4},h5:{i:'📰',t:'Chapter 5: Print Culture and the Modern World',d:H5}}}};
 let QA=GEO,sj=null,ck=null;
 const $=id=>document.getElementById(id);
@@ -266,15 +286,155 @@ function draw(){
   const f=document.querySelector(".card");if(f)f.classList.add("open");
 }
 function prog(){const p=Math.round(done.size/QA.length*100);$("fill").style.width=p+"%";$("bt").textContent=`Revision progress: ${done.size} of ${QA.length} done`}
+let lv=['home'];
+function allQ(){const r=[];for(const s in SUB){for(const k in SUB[s].ch){const c=SUB[s].ch[k];(c.d||[]).forEach(x=>r.push({x,t:c.t,i:c.i||'',c}))}}return r}
+function doSearch(){
+  const t=$('sq').value.trim().toLowerCase();
+  if(t.length<2){go(...lv);return}
+  const cur=SUB[sj].ch[ck];const res=allQ().filter(o=>o.c===cur&&(o.x.q+' '+o.x.a.join(' ')).toLowerCase().includes(t)).slice(0,30);
+  $('stats').style.display='none';document.querySelector('.bar').style.display=$('bt').style.display='none';$('tools').style.display='none';$('chs').style.display='none';
+  $('tg').textContent='Search';$('ht').textContent='🔎 Results ('+res.length+')';$('hp').textContent='Tap a question to see the answer.';
+  $('list').innerHTML=res.length?res.map(o=>`<article class='card'><button class='hd'><span class='n'>${o.i||'❓'}</span><span class='qt'>${esc(o.x.q)}<br><span class='mk'>${esc(o.t)} · ${o.x.m} marks</span></span><span class='ar'>⌄</span></button><div class='ans'>${steps(o.x.a)}</div></article>`).join(''):`<div class='card' style='padding:22px'>No questions found. Try another word.</div>`;
+  $('list').querySelectorAll('.hd').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+}
+$('sq').oninput=()=>lv[0]==='chap'?doSearch():chSearch();
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const stGet=()=>{try{return JSON.parse(localStorage.getItem('mpb_streak')||'null')||{last:'',n:0}}catch(e){return {last:'',n:0}}};
+function stNow(){const s=stGet(),t=new Date(),y=new Date(t.getTime()-864e5);return (s.last===fmt(t)||s.last===fmt(y))?s.n:0}
+function showSt(){$('stn').textContent=stNow()}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
+function touchStreak(){const s=stGet(),t=new Date(),y=new Date(t.getTime()-864e5);if(s.last===fmt(t))return;const n=s.last===fmt(y)?s.n+1:1;try{localStorage.setItem('mpb_streak',JSON.stringify({last:fmt(t),n}))}catch(e){}showSt();toast('🔥 '+n+'-day study streak!')}
+$('stk').onclick=()=>toast('🔥 '+stNow()+'-day streak. Open a chapter or finish a quiz every day to keep it growing.');
+showSt();
+const rt=document.documentElement;
+function setTheme(t){rt.setAttribute('data-theme',t);$('thm').textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('mpb_theme',t)}catch(e){}}
+let th=null;try{th=localStorage.getItem('mpb_theme')}catch(e){}
+if(!th)th='dark';
+setTheme(th);
+$('thm').onclick=()=>setTheme(rt.getAttribute('data-theme')==='dark'?'light':'dark');
+const QZ={
+rep:[['Which organism reproduces by budding?',['Amoeba','Yeast','Plasmodium','Leishmania'],1],['Where does fertilisation take place in humans?',['Uterus','Ovary','Oviduct (fallopian tube)','Vagina'],2],['What does the anther contain?',['Sepals','Pollen grains','Ovules','Egg cells'],1],['Which birth control method also reduces the risk of infections?',['Oral pills','Copper-T','Condom','Tubectomy'],2],['Multiple fission is seen in which organism?',['Amoeba','Plasmodium','Hydra','Spirogyra'],1]],
+her:[['In a cross between pure tall (TT) and pure dwarf (tt) pea plants, the F1 plants are?',['All tall','All dwarf','Half tall, half dwarf','3 tall : 1 dwarf'],0],['What is the phenotypic ratio in the F2 generation of a monohybrid cross?',['1 : 2 : 1','3 : 1','9 : 3 : 3 : 1','1 : 1'],1],['What is the phenotypic ratio in the F2 generation of a dihybrid cross?',['3 : 1','1 : 2 : 1','9 : 3 : 3 : 1','1 : 1 : 1 : 1'],2],['In humans, the sex of the child is decided by?',['The egg','The sperm of the father','The age of the mother','The uterus'],1],['Which of these is an inherited trait?',['A scar','Learning to swim','Eye colour','A cut tail'],2]],
+g6:[['Which industry is called a basic or key industry?',['Sugar','Iron and steel','Jute','Cotton textile'],1],['Which city is known as the electronic capital of India?',['Mumbai','Bengaluru','Chennai','Kolkata'],1],['The first modern cotton mill in India was set up in which city?',['Kolkata','Chennai','Mumbai','Ahmedabad'],2],['BHEL belongs to which sector?',['Private sector','Public sector','Joint sector','Cooperative sector'],1],['Why has the sugar industry shifted to south and west India?',['Cheaper labour only','Higher sucrose content and a longer crushing season','Nearness to ports only','Abundant coal'],1]],
+g7:[['The Golden Quadrilateral joins which cities?',['Delhi, Kolkata, Chennai and Mumbai','Srinagar and Kanyakumari','Silchar and Porbandar','Delhi, Jaipur, Agra and Lucknow'],0],['Which state has the highest density of roads?',['Punjab','Kerala','Goa','Gujarat'],1],['Which of these is a tidal port?',['Kandla','Kolkata','Chennai','Visakhapatnam'],0],['National Waterway 1 runs between which places?',['Sadiya and Dhubri','Allahabad and Haldia','Kollam and Kottapuram','Kochi and Mangalore'],1],['International trade is called the economic ___ of a country.',['mirror','barometer','engine','backbone'],1]],
+h3:[['The Silk Routes mainly helped in?',['Only fishing','Trade and cultural exchange','Only farming','Only war'],1],['Which disease helped Europeans conquer the Americas?',['Cholera','Smallpox','Plague','Malaria'],1],['The Bretton Woods conference was held in which year?',['1919','1929','1944','1955'],2],['The Great Depression began around which year?',['1914','1929','1945','1960'],1],['The indentured labour system was abolished in which year?',['1900','1921','1947','1857'],1]],
+h4:[['Who invented the Spinning Jenny?',['Richard Arkwright','James Watt','James Hargreaves','Henry Ford'],2],['Who supervised weavers for the East India Company?',['Jobbers','Gomasthas','Zamindars','Sepoys'],1],['The first jute mill in India started in which year?',['1855','1754','1905','1930'],0],['Who were jobbers?',['Factory owners','Trusted workers who recruited labour','Traders','British officers'],1],['Proto-industrialisation means?',['Factory production','Early industrial production for merchants, before factories','The computer industry','Decline of handicrafts'],1]],
+h5:[['Who developed the first printing press in Europe?',['Marco Polo','Gutenberg','Martin Luther','Hickey'],1],['Which was the first book printed by Gutenberg?',['The Quran','The Bible','The Gita','A novel'],1],['Who brought the knowledge of woodblock printing to Italy in 1295?',['Gutenberg','Marco Polo','Luther','Hickey'],1],['In which year was the Vernacular Press Act passed?',['1857','1878','1905','1919'],1],['Who started the Bengal Gazette?',['Raja Ram Mohan Roy','James Augustus Hickey','Tilak','Jyotiba Phule'],1]]
+};
+let sel=new Set(),qn=10,qs=[],qi=0,sc=0,wr=[];
+const CHM=k=>{for(const s in SUB){const c=(SUB[s].ch||{})[k];if(c)return c}};
+function hideBars(){$('stats').style.display='none';document.querySelector('.bar').style.display=$('bt').style.display='none';$('tools').style.display='none'}
+function quizHome(keep){
+  hideBars();$('chs').style.display='';lv=['quiz'];$('sq').placeholder='Search chapters, e.g. Heredity';
+  $('tg').textContent='Class 10 · Practice';$('ht').textContent='🎯 Quiz';$('hp').textContent='Pick one chapter or combine many, then test yourself.';
+  $('chs').innerHTML=`<button class='chip' id='bh'>← Home</button>`;$('bh').onclick=()=>go('home');
+  const G=[['Science',['rep','her']],['Social Science: Geography',['g6','g7']],['Social Science: History',['h3','h4','h5']]];
+  const pool=[...sel].reduce((n,k)=>n+QZ[k].length,0);
+  $('list').innerHTML=`<div class='card' style='padding:22px'><div style='margin-bottom:6px'><button class='chip on'>Class 10</button> <button class='chip' style='opacity:.6' data-soon='1'>Class 9 · coming soon</button></div>`
+  +G.map(g=>`<h3 style='margin:16px 0 8px'>${g[0]}</h3>`+g[1].map(k=>`<button class='chip ${sel.has(k)?'on':''}' data-c='${k}' style='margin:0 8px 8px 0'>${CHM(k).i} ${esc(CHM(k).t)}</button>`).join('')).join('')
+  +`<div style='margin:12px 0'><button class='chip' data-all='1'>Select all</button> <button class='chip' data-none='1'>Clear</button></div><h3 style='margin:16px 0 8px'>Number of questions</h3>`
+  +[10,20,0].map(n=>`<button class='chip ${qn===n?'on':''}' data-n='${n}' style='margin-right:8px'>${n||'All'}</button>`).join('')
+  +`<div style='margin-top:22px'><button class='chip on' id='qgo' style='padding:14px 28px;font-size:1.05rem;${pool?'':'opacity:.5'}'>Start quiz (${pool} available)</button></div></div>`;
+  const L=$('list');
+  L.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;sel.has(k)?sel.delete(k):sel.add(k);quizHome(true)});
+  L.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{Object.keys(QZ).forEach(k=>sel.add(k));quizHome(true)});
+  L.querySelectorAll('[data-none]').forEach(b=>b.onclick=()=>{sel.clear();quizHome(true)});
+  L.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{qn=+b.dataset.n;quizHome(true)});
+  L.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>toast('The Class 9 quiz is coming soon.'));
+  $('qgo').onclick=startQ;if(keep)return;
+  window.scrollTo(0,0);
+}
+function startQ(){
+  const p=[];sel.forEach(k=>QZ[k].forEach(x=>p.push({x,k})));if(!p.length){toast('Please pick at least one chapter.');return}
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  qs=qn?p.slice(0,qn):p;qi=0;sc=0;wr=[];qShow();
+}
+function qShow(){
+  const o=qs[qi],x=o.x,ord=x[1].map((_,i)=>i).sort(()=>Math.random()-.5),ca=ord.indexOf(x[2]);
+  $('ht').textContent='🎯 Question '+(qi+1)+' of '+qs.length;$('hp').textContent=CHM(o.k).i+' '+CHM(o.k).t;
+  $('chs').innerHTML=`<button class='chip' id='bq'>✕ Quit quiz</button>`;$('bq').onclick=()=>quizHome();
+  $('list').innerHTML=`<div class='card' style='padding:22px'><div class='qb'><b style='width:${qi/qs.length*100}%'></b></div><p class='qq'>${esc(x[0])}</p>`+ord.map((oi,pos)=>`<button class='opt' data-i='${pos}'>${esc(x[1][oi])}</button>`).join('')+`<div id='qfb' style='margin-top:14px'></div></div>`;
+  const bs=$('list').querySelectorAll('.opt');
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;bs.forEach(z=>z.disabled=true);bs[ca].classList.add('ok');
+    if(i===ca){sc++}else{b.classList.add('no');wr.push(o)}
+    $('qfb').innerHTML=`<b>${i===ca?'✅ Correct!':'❌ Not quite. Correct answer: '+esc(x[1][x[2]])}</b><div style='margin-top:12px'><button class='chip on' id='qnx' style='padding:12px 24px'>${qi+1<qs.length?'Next':'See result'}</button></div>`;
+    $('qnx').onclick=()=>{qi++;qi<qs.length?qShow():qEnd()};
+  });
+  window.scrollTo(0,0);
+}
+function qEnd(){logQuiz();
+  touchStreak();
+  const p=Math.round(sc/qs.length*100);
+  $('ht').textContent='🏁 Quiz complete';$('hp').textContent=p>=80?'🎉 Excellent work!':p>=50?'👍 Good effort, keep practising!':'💪 Keep going: revise the chapter and try again!';
+  $('chs').innerHTML=`<button class='chip' id='bh'>← Home</button>`;$('bh').onclick=()=>go('home');
+  $('list').innerHTML=`<div class='card' style='padding:22px;text-align:center'><div style='font-size:3rem;font-weight:800'>${sc} / ${qs.length}</div><div>${p}% correct</div><div style='margin-top:16px'><button class='chip on' id='qa' style='padding:12px 24px;margin:4px'>Try again</button><button class='chip' id='qb2' style='padding:12px 24px;margin:4px'>New quiz</button></div></div>`
+  +(wr.length?`<div class='card' style='padding:22px'><h3 style='margin-top:0'>Review your mistakes</h3>`+wr.map(o=>`<p><b>${esc(o.x[0])}</b><br>✅ ${esc(o.x[1][o.x[2]])}</p>`).join('')+`</div>`:'');
+  $('qa').onclick=startQ;$('qb2').onclick=()=>quizHome();window.scrollTo(0,0);
+}
+const API=''; /* paste your Google Apps Script web app URL here to turn on the shared leaderboard and admin panel */
+let me=null;try{me=JSON.parse(localStorage.getItem('mpb_user')||'null')}catch(e){}
+const uid=()=>(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
+function post(o){if(!API||!me)return;try{fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({id:me.id,name:me.name},o))})}catch(e){}}
+function askName(){
+  $('nm').classList.add('on');const i=$('nmi'),b=$('nmb');b.disabled=true;
+  i.oninput=()=>{b.disabled=i.value.trim().length<2};
+  const ok=()=>{const n=i.value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return;me={id:uid(),name:n};try{localStorage.setItem('mpb_user',JSON.stringify(me))}catch(e){}$('nm').classList.remove('on');post({a:'join'});toast('Welcome, '+n+'! 👋');setTimeout(showAd,800)};
+  b.onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()};
+}
+if(!me||!me.name)askName();
+function logQuiz(){let s={pts:0,quizzes:0};try{s=JSON.parse(localStorage.getItem('mpb_pts')||'null')||s}catch(e){}s.pts+=sc;s.quizzes++;try{localStorage.setItem('mpb_pts',JSON.stringify(s))}catch(e){}post({a:'quiz',s:sc,t:qs.length,d:[...sel].join(',')})}
+let lastCh='';function logCh(){const k=sj+'.'+ck+'@'+fmt(new Date());if(k===lastCh)return;lastCh=k;post({a:'chapter',d:sj+'.'+ck})}
+function chSearch(){
+  const t=$('sq').value.trim().toLowerCase();
+  if(t.length<2){go(...lv);return}
+  const r=[];for(const s in SUB)for(const k in SUB[s].ch){const c=SUB[s].ch[k];if((c.t+' '+SUB[s].name).toLowerCase().includes(t))r.push([s,k,c])}
+  hideBars();$('chs').style.display='none';
+  $('tg').textContent='Search';$('ht').textContent='🔎 Chapters ('+r.length+')';$('hp').textContent='Tap a chapter to open its solutions.';
+  $('list').innerHTML=r.length?r.map(o=>`<article class='card big'><button class='hd' data-s='${o[0]}'><span class='n'>${o[2].i||'📖'}</span><span class='qt'>${esc(o[2].t)}<br><span class='mk'>${esc(SUB[o[0]].name)}</span></span><span class='ar'>›</span></button></article>`).join(''):`<div class='card' style='padding:22px'>No chapter found. Try another word.</div>`;
+  $('list').querySelectorAll('.hd').forEach((b,i)=>b.onclick=()=>{$('sq').value='';go('chap',r[i][0],r[i][1])});
+}
+async function lbView(){
+  hideBars();$('chs').style.display='';lv=['home'];
+  $('tg').textContent='Class 10 · Leaderboard';$('ht').textContent='🏆 Leaderboard';$('hp').textContent='Top students by quiz points';
+  $('chs').innerHTML=`<button class='chip' id='bh'>← Home</button>`;$('bh').onclick=()=>go('home');
+  let mine={pts:0,quizzes:0};try{mine=JSON.parse(localStorage.getItem('mpb_pts')||'null')||mine}catch(e){}
+  const self=[{name:me?me.name:'You',pts:mine.pts,quizzes:mine.quizzes}];
+  const row=(i,n,p,q,you)=>`<div class='card' style='padding:14px 18px;display:flex;gap:14px;align-items:center;${you?'outline:2px solid var(--a)':''}'><b style='font-size:1.4rem;min-width:2rem'>${['🥇','🥈','🥉'][i]||i+1}</b><span style='flex:1;font-weight:700'>${esc(n)}${you?' (you)':''}</span><span>${p} pts · ${q} ${q===1?'quiz':'quizzes'}</span></div>`;
+  const show=(l,note)=>{$('list').innerHTML=(l.length?l.map((o,i)=>row(i,o.name,o.pts,o.quizzes,me&&o.name===me.name)).join(''):`<div class='card' style='padding:22px'>No scores yet. Take a quiz to get on the board!</div>`)+(note?`<p style='text-align:center;opacity:.7'>${note}</p>`:'')};
+  show(self,API?'Loading the class leaderboard…':'Showing your own score. The shared leaderboard is not connected yet.');
+  window.scrollTo(0,0);
+  if(API){try{const r=await fetch(API+'?a=top');show(await r.json())}catch(e){show(self,'Could not load the class leaderboard. Showing your own score.')}}
+}
+function adminView(){
+  hideBars();$('chs').style.display='';lv=['home'];
+  $('tg').textContent='Admin';$('ht').textContent='🔐 Admin panel';$('hp').textContent='Enter the admin password to see students and their activity.';
+  $('chs').innerHTML=`<button class='chip' id='bh'>← Home</button>`;$('bh').onclick=()=>go('home');
+  $('list').innerHTML=`<div class='card' style='padding:22px'><input id='apw' type='password' inputmode='numeric' placeholder='Password' style='padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-right:8px'><button class='chip on' id='apb'>Open</button><p id='amsg' style='margin:12px 0 0'></p></div>`;
+  window.scrollTo(0,0);
+  const open=async()=>{
+    if(!API){$('amsg').textContent='The shared database is not connected yet, so there is no student data to show.';return}
+    $('amsg').textContent='Checking…';
+    try{
+      const r=await (await fetch(API+'?a=admin&pw='+encodeURIComponent($('apw').value))).json();
+      if(r.error){$('amsg').textContent='Wrong password.';return}
+      $('hp').textContent=r.students.length+' students';
+      const tm=t=>new Date(t).toLocaleString();
+      $('list').innerHTML=`<div class='card' style='padding:18px;overflow-x:auto'><table style='width:100%;border-collapse:collapse'><tr><th>Name</th><th>Points</th><th>Quizzes</th><th>Chapters</th><th>Last active</th></tr>`+r.students.map(s=>`<tr><td>${esc(String(s.name))}</td><td>${s.pts}</td><td>${s.quizzes}</td><td>${s.chapters}</td><td>${tm(s.last)}</td></tr>`).join('')+`</table></div><div class='card' style='padding:18px'><h3 style='margin-top:0'>Recent activity</h3>`+r.recent.map(a=>`<p style='margin:6px 0'><b>${esc(String(a.name))}</b> · ${esc(String(a.action))}${a.action==='quiz'?' · '+a.score+'/'+a.total:''}${a.detail?' · '+esc(String(a.detail)):''} <small style='opacity:.6'>${tm(a.time)}</small></p>`).join('')+`</div>`;
+    }catch(e){$('amsg').textContent='Could not reach the database.'}
+  };
+  $('apb').onclick=open;$('apw').onkeydown=e=>{if(e.key==='Enter')open()};
+}
+$('adm').onclick=e=>{e.preventDefault();adminView()};
 const AD_EVERY_MIN=10,AD_SHOW_SEC=12;let adT=null;
 function hideAd(){$('ad').classList.remove('on');clearTimeout(adT)}
-function showAd(){$('ad').classList.add('on');const b=$('adbar');b.style.transition='none';b.style.width='100%';setTimeout(()=>{b.style.transition='width '+AD_SHOW_SEC+'s linear';b.style.width='0'},50);clearTimeout(adT);adT=setTimeout(hideAd,AD_SHOW_SEC*1000)}
+function showAd(){if(!me)return;$('ad').classList.add('on');const b=$('adbar');b.style.transition='none';b.style.width='100%';setTimeout(()=>{b.style.transition='width '+AD_SHOW_SEC+'s linear';b.style.width='0'},50);clearTimeout(adT);adT=setTimeout(hideAd,AD_SHOW_SEC*1000)}
 $('adx').onclick=hideAd;
 setInterval(showAd,AD_EVERY_MIN*60*1000);
 setTimeout(showAd,800);
 const ov=$("ov");$("sup").onclick=()=>ov.classList.add("on");$("x").onclick=()=>ov.classList.remove("on");ov.onclick=e=>{if(e.target===ov)ov.classList.remove("on")};document.addEventListener("keydown",e=>{if(e.key==="Escape")ov.classList.remove("on")});
 function go(v,s,c){
-  if(s)sj=s;if(c)ck=c;
+  if(v==='quiz')return quizHome();if(s)sj=s;if(c)ck=c;lv=[v,sj,ck];$('sq').placeholder=v==='chap'?'Search questions in this chapter':'Search chapters, e.g. Heredity';
   const S=SUB[sj]||{ch:{}},chap=v==='chap',key=sj+'.'+ck;
   if(chap){QA=S.ch[ck].d;done=dn[key]||(dn[key]=new Set());filter='all'}
   $('tg').textContent=v==='home'?'Class 10 · MP Board':'Class 10 · '+(S.up?SUB[S.up].name+' · ':'')+S.name;
@@ -287,11 +447,11 @@ function go(v,s,c){
   $('chs').innerHTML=v==='subj'?`<button class='chip' id='bh'>← ${S.up?SUB[S.up].name:'Home'}</button>`:chap?`<button class='chip' id='bs'>← ${S.name}</button><button class='chip' id='bh'>⌂ Home</button>`:'';
   if($('bh'))$('bh').onclick=()=>v==='chap'?go('home'):go(S.up?'subj':'home',S.up);
   if($('bs'))$('bs').onclick=()=>go('subj');
-  if(chap){stats();tools();draw();prog()}
+  if(chap){stats();tools();draw();prog();touchStreak();logCh()}
   else{
-    const items=v==='home'?['sci','sst'].map(k=>[k,SUB[k].ico,SUB[k].name,SUB[k].sub||Object.keys(SUB[k].ch).length+' chapters']):(S.kids?S.kids.map(k=>[k,SUB[k].ico,SUB[k].name,Object.keys(SUB[k].ch).length+' chapters']):Object.keys(S.ch).map(k=>[k,S.ch[k].i||'📖',S.ch[k].t,S.ch[k].d.length+' questions']));
+    const items=v==='home'?['sci','sst','quiz','lb'].map(k=>[k,SUB[k].ico,SUB[k].name,SUB[k].sub||Object.keys(SUB[k].ch).length+' chapters']):(S.kids?S.kids.map(k=>[k,SUB[k].ico,SUB[k].name,Object.keys(SUB[k].ch).length+' chapters']):Object.keys(S.ch).map(k=>[k,S.ch[k].i||'📖',S.ch[k].t,S.ch[k].d.length+' questions']));
     $('list').innerHTML=items.map(i=>`<article class='card big'><button class='hd' data-k='${i[0]}'><span class='n'>${i[1]}</span><span class='qt'>${i[2]}<br><span class='mk'>${i[3]}</span></span><span class='ar'>›</span></button></article>`).join('');
-    $('list').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>v==='home'||S.kids?go('subj',b.dataset.k):go('chap',sj,b.dataset.k));
+    $('list').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>b.dataset.k==='quiz'?go('quiz'):b.dataset.k==='lb'?lbView():v==='home'||S.kids?go('subj',b.dataset.k):go('chap',sj,b.dataset.k));
   }
   window.scrollTo(0,0);
 }
