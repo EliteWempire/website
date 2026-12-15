@@ -372,7 +372,7 @@ function qEnd(){logQuiz();
   +(wr.length?`<div class='card' style='padding:22px'><h3 style='margin-top:0'>Review your mistakes</h3>`+wr.map(o=>`<p><b>${esc(o.x[0])}</b><br>✅ ${esc(o.x[1][o.x[2]])}</p>`).join('')+`</div>`:'');
   $('qa').onclick=startQ;$('qb2').onclick=()=>quizHome();window.scrollTo(0,0);
 }
-const API=''; /* paste your Google Apps Script web app URL here to turn on the shared leaderboard and admin panel */
+const API='https://script.google.com/macros/s/AKfycbzV9iCtiqltnB09VKmeWosHrMDlJvM1eZAwOLY6I2ephP9LhvdM9qziZYR7p3rHarlt4A/exec'; /* Google Apps Script web app for the shared leaderboard and admin panel */
 let me=null;try{me=JSON.parse(localStorage.getItem('mpb_user')||'null')}catch(e){}
 const uid=()=>(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2));
 function post(o){if(!API||!me)return;try{fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({id:me.id,name:me.name},o))})}catch(e){}}
