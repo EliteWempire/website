@@ -304,7 +304,7 @@ function draw(){
   const f=document.querySelector(".card");if(f)f.classList.add("open");
 }
 function prog(){const p=Math.round(done.size/QA.length*100);$("fill").style.width=p+"%";$("bt").textContent=`Revision progress: ${done.size} of ${QA.length} done`}
-let lv=['home'];
+let lv=['home'];let viewToken=0;
 function allQ(){const r=[];for(const s in SUB){for(const k in SUB[s].ch){const c=SUB[s].ch[k];(c.d||[]).forEach(x=>r.push({x,t:c.t,i:c.i||'',c}))}}return r}
 function doSearch(){
   const t=$('sq').value.trim().toLowerCase();
@@ -413,16 +413,16 @@ function chSearch(){
   $('list').querySelectorAll('.hd').forEach((b,i)=>b.onclick=()=>{$('sq').value='';go('chap',r[i][0],r[i][1])});
 }
 async function lbView(){
-  hideBars();$('chs').style.display='';lv=['home'];
+  const token=++viewToken;hideBars();$('chs').style.display='';lv=['home'];
   $('tg').textContent='Class 10 · Leaderboard';$('ht').textContent='🏆 Leaderboard';$('hp').textContent='Top students by quiz points';
   $('chs').innerHTML=`<button class='chip' id='bh'>← Home</button>`;$('bh').onclick=()=>go('home');
   let mine={pts:0,quizzes:0};try{mine=JSON.parse(localStorage.getItem('mpb_pts')||'null')||mine}catch(e){}
   const self=[{name:me?me.name:'You',pts:mine.pts,quizzes:mine.quizzes}];
   const row=(i,n,p,q,you)=>`<div class='card' style='padding:14px 18px;display:flex;gap:14px;align-items:center;${you?'outline:2px solid var(--a)':''}'><b style='font-size:1.4rem;min-width:2rem'>${['🥇','🥈','🥉'][i]||i+1}</b><span style='flex:1;font-weight:700'>${esc(n)}${you?' (you)':''}</span><span>${p} pts · ${q} ${q===1?'quiz':'quizzes'}</span></div>`;
-  const show=(l,note)=>{$('list').innerHTML=(l.length?l.map((o,i)=>row(i,o.name,o.pts,o.quizzes,me&&o.name===me.name)).join(''):`<div class='card' style='padding:22px'>No scores yet. Take a quiz to get on the board!</div>`)+(note?`<p style='text-align:center;opacity:.7'>${note}</p>`:'')};
+  const show=(l,note)=>{if(token!==viewToken)return;$('list').innerHTML=(l.length?l.map((o,i)=>row(i,o.name,o.pts,o.quizzes,me&&o.name===me.name)).join(''):`<div class='card' style='padding:22px'>No scores yet. Take a quiz to get on the board!</div>`)+(note?`<p style='text-align:center;opacity:.7'>${note}</p>`:'')};
   show(self,API?'Loading the class leaderboard…':'Showing your own score. The shared leaderboard is not connected yet.');
   window.scrollTo(0,0);
-  if(API){try{const r=await fetch(API+'?a=top');show(await r.json())}catch(e){show(self,'Could not load the class leaderboard. Showing your own score.')}}
+  if(API){try{const r=await fetch(API+'?a=top');if(token!==viewToken)return;show(await r.json())}catch(e){if(token!==viewToken)return;show(self,'Could not load the class leaderboard. Showing your own score.')}}
 }
 function adminView(){
   hideBars();$('chs').style.display='';lv=['home'];
